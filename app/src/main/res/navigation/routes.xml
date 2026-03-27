@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/routes"
+    app:startDestination="@id/authorizationFragment">
+
+    <fragment
+        android:id="@+id/carfFragment"
+        android:name="suai.lokteva.coffein.fragments.CarfFragment"
+        android:label="fragment_carf"
+        tools:layout="@layout/fragment_carf" />
+    <fragment
+        android:id="@+id/personFragment"
+        android:name="suai.lokteva.coffein.fragments.PersonFragment"
+        android:label="fragment_person"
+        tools:layout="@layout/fragment_person" >
+        <action
+            android:id="@+id/action_personFragment_to_favoriteFragment"
+            app:destination="@id/favoriteFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/menuFragment"
+        android:name="suai.lokteva.coffein.fragments.menuFragment"
+        android:label="fragment_menu"
+        tools:layout="@layout/fragment_menu" >
+        <action
+            android:id="@+id/action_menuFragment_to_categoryMenuFragment"
+            app:destination="@id/categoryMenuFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/mainFragment"
+        android:name="suai.lokteva.coffein.fragments.mainFragment"
+        android:label="fragment_main"
+        tools:layout="@layout/fragment_main" />
+    <fragment
+        android:id="@+id/categoryMenuFragment"
+        android:name="suai.lokteva.coffein.fragments.CategoryMenuFragment"
+        android:label="fragment_category_menu"
+        tools:layout="@layout/fragment_category_menu" />
+    <fragment
+        android:id="@+id/favoriteFragment"
+        android:name="suai.lokteva.coffein.fragments.FavoriteFragment"
+        android:label="fragment_favorite"
+        tools:layout="@layout/fragment_favorite" />
+    <fragment
+        android:id="@+id/authorizationFragment"
+        android:name="suai.lokteva.coffein.fragments.AuthorizationFragment"
+        android:label="fragment_authorization"
+        tools:layout="@layout/fragment_authorization" >
+        <action
+            android:id="@+id/action_authorizationFragment_to_registrationFragment"
+            app:destination="@id/registrationFragment" />
+        <action
+            android:id="@+id/action_authorizationFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/registrationFragment"
+        android:name="suai.lokteva.coffein.fragments.RegistrationFragment"
+        android:label="fragment_registration"
+        tools:layout="@layout/fragment_registration" >
+        <action
+            android:id="@+id/action_registrationFragment_to_mainFragment"
+            app:destination="@id/mainFragment" />
+        <action
+            android:id="@+id/action_registrationFragment_to_authorizationFragment"
+            app:destination="@id/authorizationFragment" />
+    </fragment>
+</navigation>

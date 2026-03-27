@@ -1,0 +1,37 @@
+name: Android CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+
+      - name: Make Gradle executable
+        run: chmod +x ./gradlew
+
+      - name: Ktlint check
+        run: ./gradlew ktlintCheck --no-daemon --console=plain
+
+      - name: Lint
+        run: ./gradlew :app:lintDebug --no-daemon --console=plain
+
+      - name: Unit tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --console=plain
+
+      - name: Build debug
+        run: ./gradlew :app:assembleDebug --no-daemon --console=plain
+
